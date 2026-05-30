@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Live Projects</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c10;
+      --surface: #0e1318;
+      --border: #1a2230;
+      --react: #61dafb;
+      --react-dim: rgba(97, 218, 251, 0.08);
+      --react-glow: rgba(97, 218, 251, 0.18);
+      --text: #e8edf3;
+      --muted: #5a6a7e;
+      --accent: #61dafb;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── GRID NOISE BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(97, 218, 251, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(97, 218, 251, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── GLOW ORBS ─── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.25;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: #61dafb;
+      top: -200px;
+      left: -100px;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: #0ea5e9;
+      bottom: -100px;
+      right: -100px;
+      animation: drift 22s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(40px, 30px);
+      }
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 64px 40px 40px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-left .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--react);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .header-left h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .header-left h1 span {
+      color: var(--react);
+      -webkit-text-stroke: 0px;
+    }
+
+    .header-right {
+      text-align: right;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .project-count {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: var(--react);
+      line-height: 1;
+    }
+
+    .project-count-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ─── MAIN ─── */
+    main {
+      position: relative;
+      z-index: 10;
+      padding: 48px 40px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ─── CATEGORY SECTION ─── */
+    .category {
+      margin-bottom: 64px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .category-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--react-dim);
+      border: 1px solid rgba(97, 218, 251, 0.25);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--react);
+      text-transform: uppercase;
+    }
+
+    .category-tag .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--react);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.75);
+      }
+    }
+
+    .category-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .category-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ─── PROJECTS GRID ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      animation: fadeUp 0.6s ease both;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:nth-child(1) {
+      animation-delay: 0.35s;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.45s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.55s;
+    }
+
+    .card:nth-child(4) {
+      animation-delay: 0.65s;
+    }
+
+    .card:nth-child(5) {
+      animation-delay: 0.75s;
+    }
+
+    .card:hover {
+      border-color: rgba(97, 218, 251, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(97, 218, 251, 0.1), 0 0 40px var(--react-glow);
+    }
+
+    /* iframe preview */
+    .card-preview {
+      width: 100%;
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      background: #060a0f;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* screenshot image */
+    .card-preview img.screenshot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s ease, opacity 0.4s;
+      opacity: 0;
+    }
+
+    .card-preview img.screenshot.loaded {
+      opacity: 1;
+    }
+
+    .card:hover .card-preview img.screenshot {
+      transform: scale(1.04);
+    }
+
+    /* shimmer while loading */
+    .screenshot-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg,
+          #0e1318 30%,
+          #1a2a38 50%,
+          #0e1318 70%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      z-index: 1;
+      transition: opacity 0.5s;
+    }
+
+    .screenshot-shimmer.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+
+    /* overlay for click-through */
+    .card-preview-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* hover tint */
+    .card-preview-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(97, 218, 251, 0.06);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover .card-preview-overlay::after {
+      opacity: 1;
+    }
+
+    .card-preview-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      background: rgba(8, 12, 16, 0.85);
+      border: 1px solid rgba(97, 218, 251, 0.3);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      color: var(--react);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-preview-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .card-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-visit {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--react);
+      color: #080c10;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-visit:hover {
+      background: #8ee9ff;
+      transform: scale(1.02);
+    }
+
+    .btn-visit svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer .footer-left {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    footer .footer-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer .footer-right span {
+      color: var(--react);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+
+      header,
+      main,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header>
+    <div class="header-left">
+      <div class="eyebrow">// portfolio — live projects</div>
+      <h1>MY <span>LIVE</span><br>PROJECTS</h1>
+    </div>
+    <div class="header-right">
+      <div class="project-count" id="total-count">5</div>
+      <div class="project-count-label">Live Projects</div>
+    </div>
+  </header>
+
+  <main id="project-root"></main>
+
+  <footer>
+    <div class="footer-left">ALL PROJECTS HOSTED ON NETLIFY</div>
+    <div class="footer-right">BUILT WITH <span>❤</span> &amp; CODE</div>
+  </footer>
+
+  <script>
+    const categories = [
+      {
+        id: "react",
+        label: "React",
+        color: "#61dafb",
+        projects: [
+          { name: "Tic Tac Toe", url: "https://tic-tac-toe-reactprj.netlify.app" },
+          { name: "EchoRead AI", url: "https://echo-reader-ai.netlify.app" },
+          { name: "Task Flow", url: "https://task-flow-reactprj.netlify.app" },
+          { name: "Workdexx", url: "https://workdexx.netlify.app" },
+          { name: "E-Commerce", url: "https://e-commerce-reactprj.netlify.app" },
+          { name: "Profile Card", url: "https://profilecard-react-prj.netlify.app" },
+
+        ]
+      }
+    ];
+
+    function slugify(name) {
+      return name.toLowerCase().replace(/\s+/g, '-');
+    }
+
+    function renderCategories() {
+      const root = document.getElementById('project-root');
+      let totalCount = 0;
+
+      categories.forEach(cat => {
+        totalCount += cat.projects.length;
+
+        const section = document.createElement('section');
+        section.className = 'category';
+
+        // Category header
+        section.innerHTML = `
+          <div class="category-header">
+            <div class="category-tag">
+              <span class="dot"></span>
+              ${cat.label} Projects
+            </div>
+            <div class="category-line"></div>
+            <div class="category-count">${cat.projects.length} projects</div>
+          </div>
+          <div class="projects-grid" id="grid-${cat.id}"></div>
+        `;
+
+        root.appendChild(section);
+
+        const grid = section.querySelector(`#grid-${cat.id}`);
+
+        cat.projects.forEach((proj, i) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const hostname = new URL(proj.url).hostname;
+
+          const screenshotUrl = `https://image.thum.io/get/width/640/crop/420/noanimate/${proj.url}`;
+
+          card.innerHTML = `
+            <div class="card-preview">
+              <div class="screenshot-shimmer" id="shimmer-${cat.id}-${i}"></div>
+              <img
+                class="screenshot"
+                id="shot-${cat.id}-${i}"
+                src="${screenshotUrl}"
+                alt="${proj.name} screenshot"
+                onload="onShotLoad('${cat.id}', ${i})"
+                onerror="onShotError('${cat.id}', ${i}, '${proj.url}')"
+              />
+              <div class="card-preview-overlay" onclick="window.open('${proj.url}','_blank')"></div>
+              <div class="card-preview-badge">LIVE</div>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${proj.name}</div>
+              <div class="card-url">${hostname}</div>
+              <div class="card-footer">
+                <a class="btn-visit" href="${proj.url}" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                  Visit Live
+                </a>
+              </div>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+      });
+
+      document.getElementById('total-count').textContent = totalCount;
+    }
+
+    function onShotLoad(catId, idx) {
+      const shimmer = document.getElementById(`shimmer-${catId}-${idx}`);
+      const img = document.getElementById(`shot-${catId}-${idx}`);
+      if (shimmer) shimmer.classList.add('hidden');
+      if (img) img.classList.add('loaded');
+    }
+
+    function onShotError(catId, idx, siteUrl) {
+      // fallback: try microlink screenshot API
+      const img = document.getElementById(`shot-${catId}-${idx}`);
+      if (img && !img.dataset.retried) {
+        img.dataset.retried = '1';
+        img.src = `https://api.microlink.io/?url=${encodeURIComponent(siteUrl)}&screenshot=true&meta=false&embed=screenshot.url`;
+      } else {
+        // final fallback: styled placeholder
+        const shimmer = document.getElementById(`shimmer-${catId}-${idx}`);
+        if (shimmer) {
+          shimmer.classList.add('hidden');
+          shimmer.style.cssText = '';
+        }
+        if (img) {
+          img.style.display = 'none';
+          const parent = img.closest('.card-preview');
+          if (parent) {
+            parent.insertAdjacentHTML('afterbegin', `
+              <div style="
+                position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+                flex-direction:column;gap:10px;background:#060a0f;z-index:2;
+              ">
+                <div style="font-size:32px;">🌐</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#5a6a7e;letter-spacing:0.1em;">OPEN TO PREVIEW</div>
+              </div>`);
+          }
+        }
+      }
+    }
+
+    renderCategories();
+  </script>
+</body>
+
+</html>
